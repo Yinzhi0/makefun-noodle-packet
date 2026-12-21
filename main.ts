@@ -32,6 +32,14 @@ if (
 if (!/[.!?]$/.test(line) || /[.!?]\s/.test(line)) {
   throw new Error("entry must be a single sentence");
 }
+// The brief asks for ONE upgrade, not a shopping list: the line
+// must name the single ingredient it bets on and no second add-in.
+if (!/\begg yolk\b/i.test(line)) {
+  throw new Error("entry must name its single upgrade");
+}
+if (/\b(cheese|butter|garlic|chili|sesame|scallion)\b/i.test(line)) {
+  throw new Error("entry must keep to one upgrade");
+}
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n");
